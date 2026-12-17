@@ -1,197 +1,209 @@
 # Mountain Biking & Inflation
 
-Interactive dashboard comparing mountain bike and sporting-goods price trends against
-overall US inflation, built on FRED, BLS, and BEA data. Part of the [Post Millennium Renaissance MTB](https://postmillenniumrenaissance.com) tool suite.
+Interactive dashboard comparing bicycle and sporting-goods price trends against overall US
+inflation, built from public BLS, BEA, FRED and Eurostat data. Part of the
+[Post Millennium Renaissance](https://www.postmillenniumrenaissance.com/) tool suite.
 
 **Live:** <https://postmillennium-mtb.github.io/MTB-inflation/>
-**Embedded at:** <https://postmillenniumrenaissance.com/MTB-inflation/>
+**Embedded at:** <https://www.postmillenniumrenaissance.com/MTB-inflation/>
+
+A personal educational project. It is not purchasing advice or financial advice.
 
 ## What's inside
 
-Seven tabs, all driven by the same underlying dataset. Each opens with a one-to-two sentence "In plain English" takeaway built from the data on that tab:
+Seven tabs, all driven by one dataset. Each opens with a one-to-two sentence "In plain English"
+takeaway built from the data on that tab.
 
 | Tab | What it shows |
 |---|---|
-| **Annual % Change** | Year-by-year inflation rate — US CPI vs. the BLS bikes/sports-vehicles CPI — plus the spread between them. The Play button sweeps the chart left to right. |
-| **Cumulative Index** | Both series compounded forward from a 2000 = 100 baseline |
-| **COVID Era** | A 2017–2025 zoom-in with markers at the COVID, price-peak, and bust years, plus a timeline of the tariff/freight/demand events behind them |
-| **Key Findings** | Six written takeaways, plus a comparison table against golf equipment, sporting-event tickets, and EU sport equipment |
-| **Compare** | 10 adjacent FRED/BLS/BEA series as scorecards; the price series are re-indexable to any base year and ranked in a bar chart of % change since that year. PCE Sport Equip ($) is nominal spending, not a price, so it appears only as a grey "spending, not price" scorecard |
-| **Affordability** | Hours-of-work-to-buy a bike by tier (entry/mid/premium), a live calculator using your own hourly wage, and a year-by-year snapshot table. A **price-basis** switch (MSRP, −15%, −30% from 2023) re-prices the bust years as a what-if; it is a scenario, not observed transaction data |
-| **Correlation** | Cross-category correlation matrix with an **Exclude COVID years (2020–2022)** switch, a faded-cell marker for coefficients indistinguishable from zero at 95%, a click-through scatter (excluded years shown hollow), and a table of how each of Bikes CPI's correlations changes without COVID |
+| **Annual % Change** | Year-by-year inflation, US CPI vs. the BLS bicycle CPI, plus the spread between them. Play sweeps the chart left to right. |
+| **Cumulative Index** | Both series compounded forward from a 2000 = 100 baseline, plus long-run (1978 on) figures |
+| **COVID Era** | A 2017–2025 zoom-in with COVID, peak and bust markers, and a timeline of the tariff / freight / demand events behind them |
+| **Key Findings** | Six written findings, each tagged with how it is supported (see "Claim tiers"), plus a comparison table |
+| **Compare** | 10 adjacent series as scorecards; the price series can be re-indexed to any base year and ranked in a bar chart. Spending and volume series are shown as scorecards but flagged "not a price" and left out of the price comparison |
+| **Affordability** | Hours of work to buy a bike (entry / mid / premium), a calculator for your own hourly wage, a year-by-year table. The price-basis switch (MSRP, −15%, −30% from 2023) is a what-if, not observed transaction data |
+| **Correlation** | Correlation matrix across categories, an "Exclude COVID years" switch, faded light-italic cells where the coefficient cannot be told from zero at 95%, a click-through scatter |
 
 ### Sharing a view
 
-The **LINK** button in the header copies a URL for exactly what you're looking at: the tab, which
-comparison series are on, the Compare base years, the COVID switch, the price-basis scenario and
-the wage you typed. The state lives in the `#fragment` (e.g.
-`#tab=correlation&excovid=1`), so it works on static hosting. Add a parameter by adding one entry to
-`SHARE_PARAMS`. Inside the iframe on postmillenniumrenaissance.com the address bar belongs to the
-parent page, so share the LINK button's URL (the GitHub Pages address) rather than the browser bar.
+The **LINK** button copies the address of the PMR page plus a `#fragment` describing the view
+(tab, comparison series, base years, COVID switch, price basis, wage), e.g. `#tab=correlation&excovid=1`.
+Add a shareable setting with one entry in `SHARE_PARAMS`.
 
-## Data sources
+The page also reacts when the fragment changes while it is open:
 
-| Series | FRED ID | Source |
+- `hashchange` (someone edits the address, or the page is opened standalone);
+- `postMessage({ type:"pmr-hash", hash:"tab=compare&base=2019" })` from the PMR wrapper, honoured
+  only from the origins in `SITE.pmrOrigins`. Today the wrapper forwards the fragment once, at load;
+  this is the hook if it should forward later changes too.
+
+Inside the iframe the browser's address bar belongs to the parent page, so the tool only ever
+rewrites its own address relatively. For the best LINK experience the wrapper's `<iframe>` can carry
+`allow="clipboard-write"`; without it the button falls back to an older copy method that still works.
+
+## Data source and confidence
+
+**Method (the same for every series).** Annual value = the average of the calendar year's monthly
+values, kept only if at least 11 of 12 months exist (10 for 2025: October and part of November 2025
+were never published because of the federal-shutdown collection gap). A year that fails the test is
+left blank on purpose, a gap rather than a guess; the charts bridge it. Series were last re-read from
+their sources in December 2026 (`SITE.checkedOn`).
+
+| Series | ID | Source |
 |---|---|---|
-| US All-Items CPI | [FPCPITOTLZGUSA](https://fred.stlouisfed.org/series/FPCPITOTLZGUSA) | World Bank / FRED |
-| Sports Vehicles / Bikes CPI | — (BLS direct) | BLS |
-| PPI: Sporting Goods Mfg | [PCU339920339920](https://fred.stlouisfed.org/series/PCU339920339920) | BLS / FRED |
-| PCE: Sporting Equipment Spending | [DSPGRC1A027NBEA](https://fred.stlouisfed.org/series/DSPGRC1A027NBEA) | BEA / FRED |
-| PPI: Golf Equipment | [PCU3399203399204](https://fred.stlouisfed.org/series/PCU3399203399204) | BLS / FRED |
-| PPI: Sporting Goods Retailers | [PCU451110451110](https://fred.stlouisfed.org/series/PCU451110451110) | BLS / FRED |
-| PCE Price Idx: Sports & Rec | [DODRRG3A086NBEA](https://fred.stlouisfed.org/series/DODRRG3A086NBEA) | BEA / FRED |
-| PCE Price Idx: Other Sport Goods | [DORIRG3A086NBEA](https://fred.stlouisfed.org/series/DORIRG3A086NBEA) | BEA / FRED |
-| Admission to Sporting Events CPI | — (BLS direct) | BLS |
-| Real PCE: Sporting Equipment | [DSPGRX1A020NBEA](https://fred.stlouisfed.org/series/DSPGRX1A020NBEA) | BEA / FRED |
-| Average Hourly Earnings (wages) | [AHETPI](https://fred.stlouisfed.org/series/AHETPI) (BLS CES0500000008) | BLS / FRED |
+| US All-Items CPI | [FPCPITOTLZGUSA](https://fred.stlouisfed.org/series/FPCPITOTLZGUSA); levels from CPI-U (CUUR0000SA0) | World Bank / BLS via FRED |
+| Bicycle CPI ("Sports vehicles incl. bicycles") | CUUR0000SERC01 | BLS |
+| Admission to sporting events CPI | CUUR0000SS62032 | BLS |
+| PPI: Sporting & Athletic Goods Mfg | [PCU339920339920](https://fred.stlouisfed.org/series/PCU339920339920) | BLS via FRED |
+| PPI: Golf Equipment | [PCU3399203399204](https://fred.stlouisfed.org/series/PCU3399203399204) | BLS via FRED |
+| PPI: Sporting Goods Retailers | [PCU451110451110](https://fred.stlouisfed.org/series/PCU451110451110) | BLS via FRED |
+| PCE: Sporting Equipment Spending ($) | [DSPGRC1A027NBEA](https://fred.stlouisfed.org/series/DSPGRC1A027NBEA) | BEA via FRED |
+| PCE Price Index: Sports & Recreation | [DODRRG3A086NBEA](https://fred.stlouisfed.org/series/DODRRG3A086NBEA) | BEA via FRED |
+| PCE Price Index: Other Sporting Goods | [DORIRG3A086NBEA](https://fred.stlouisfed.org/series/DORIRG3A086NBEA) | BEA via FRED |
+| Real PCE: Sporting Equipment | [DSPGRX1A020NBEA](https://fred.stlouisfed.org/series/DSPGRX1A020NBEA) | BEA via FRED |
+| Average hourly earnings (wages) | AHETPI | BLS via FRED |
+| EU sport equipment (HICP) | Eurostat CP0932 | Eurostat |
 
-Representative bike MSRP by tier — entry hardtail (Trek Marlin / Rockhopper class), mid-range
-full-suspension (Stumpjumper Comp / Fuel EX class), and premium enduro (Yeti SB150 / Megatower
-class) — comes from Bicycle Association, PeopleForBikes, PinkBike, and Singletracks market
-reporting, not a FRED/BLS series.
+The optional "Compare with" series (steel, aluminum, titanium, footwear, new and used vehicles,
+durables, import prices, rubber and plastics, recreation CPI, wages ECI and others) each name their
+own ID beside their entry in `EXTRA_SERIES`.
 
-### A note on precision
+### Confidence tiers (lines, chips and scorecards)
 
-Not every number here carries the same confidence. The page now shows it: every series has a `tier` (see `TIERS`) that sets its line style (long dash = exact, short dash † = approximate, dotted ‡ = estimated; on the Compare chart exact lines are solid) and adds the mark to its legend entry, chip and scorecard.
+- **Exact** (solid line on the Compare chart): published values, or annual averages computed from the monthly source data.
+- **† Approximate:** annual averages approximated from monthly data.
+- **‡ Estimated:** shape or earlier years estimated, not read from a source series.
 
-- **Exact** — FRED series values, BLS CPI figures
-- **† Approximate** — the two PPI series (Sporting Goods Mfg, Golf Equipment) are annual
-  averages derived from monthly BLS data
-- **‡ Estimated** — pre-2021 PCE figures are approximated from BEA NIPA tables; PCE Sport
-  Equip ($) is nominal spending (price × volume), not a pure price index, so it moves for
-  reasons beyond inflation alone
-- Bike MSRP figures are representative-model estimates, not a formal price index
+After the December 2026 re-read every series in this file is graded Exact. **The bike-MSRP ladder
+behind the Affordability tab is the exception: it is this tool's own ‡ estimate of representative
+model-class prices (entry hardtail, mid-range full-suspension, premium enduro), not a price index, and
+not taken from a published series.** Where a sentence quotes it, the sentence says so.
 
-Series coverage runs through 2024–2025 depending on the metric; written commentary is
-current to May 2026.
+### Claim tiers (Key Findings)
 
-### Optional comparison series
+- **● Computed from the series on this page:** the figures are inserted from the data (`{tokens}`), so the sentence cannot drift from the chart.
+- **◐ Reported figure:** a dated figure from a named report or article; the link is on the card.
+- **○ This tool's own estimate, not sourced.**
 
-Beyond the 10 core series above, the "Compare with:" chips on the Annual % Change,
-Cumulative Index, and COVID Era tabs let you overlay 16 additional series — steel,
-aluminum, titanium, footwear, durables, and others. Five were added most recently:
+### Known data limits
 
-| Series | FRED ID | What it adds |
-|---|---|---|
-| Import Price: Sport/Athletic Goods | [IZ33992](https://fred.stlouisfed.org/series/IZ33992) | Isolates the import-price layer, closest proxy for tariff impact |
-| PPI: Rubber & Plastic Products | [WPU07](https://fred.stlouisfed.org/series/WPU07) | Tires, grips, bushings — the input cost the frame-material series don't cover |
-| CPI: Recreation (parent category) | [CPIRECSL](https://fred.stlouisfed.org/series/CPIRECSL) | The broader basket bikes and sporting-event tickets both sit inside |
-| Employment Cost Index: Wages (Private) | [ECIWAG](https://fred.stlouisfed.org/series/ECIWAG) | BLS's job-mix-adjusted wage measure, a second read alongside AHETPI |
-| CPI: Used Cars & Trucks | [CUSR0000SETA02](https://fred.stlouisfed.org/series/CUSR0000SETA02) | A durable good with a far more extreme COVID boom/bust than bikes |
-
-All five are annual averages of FRED's monthly data, computed the same way as the
-tool's other extras (see the † footnote under the Annual % Change chart).
+- 2025 is a partial-year average for US CPI and bicycle CPI (11 months) and sporting-event tickets (10 months).
+- Sporting-event tickets: 2020 is blank (not published) and 2021 is a two-year change.
+- Golf PPI: 2014 and 2017 are blank (too few published months).
+- The aluminum series ends in 2022 (FRED stopped carrying it in September 2023).
+- Wages: the 2025 average ($31.34) is deliberately not used because the MSRP ladder has no 2025 row; the calculator opens on the 2024 average.
+- Long-run figures (1978 to 2025) use CPI-U and the bicycle index annual averages; Finding 01 and the Cumulative Index long-run card are computed from them.
+- 2026 bicycle CPI months (January–November) appear in Finding 05 as a monthly series, not as an annual average.
+- The "median wage" calculator preset ($23.80, BLS OEWS May 2024) was taken from a search result and not re-read at the source. One further-reading link (thebikeshoplist.com) could not be opened when the links were last checked; every other external link returned a normal page.
 
 ### On the headline "US CPI since 2000" figure
 
-The dashboard reports US CPI growth since 2000 as **+83%** and bike CPI growth as **+32%**,
-both over 2000–2024. Both come from the series the Cumulative Index chart plots, so the cards
-and the chart cannot disagree.
+Header cards, Cumulative Index cards and Finding 01 all use the newest year both series share
+(`TOTALS.endYear`), so the comparison is like with like. "Base year = 100" means the level at the END
+of the base year, and only later years' changes are compounded.
 
-**Correction history.** An earlier version showed **+89%** for US CPI. That was a bug, not a
-second defensible basis: an annual figure for 2000 is the change from 1999 to 2000, which
-happened *before* the base year, and the old code compounded it in anyway (3.38% of extra
-growth). It also stored each CPI level at the *start* of its year, so the CPI line on the
-Cumulative chart ran one year behind the bike line. Both are fixed — "base year = 100" now means
-the end of the base year, and only later years' changes are compounded. The corrected +83%
-matches the CPI-U index-level calculation.
+## What this tool does not do
 
-**Same window for both series.** The bike series runs through 2025 but the CPI series stops at
-2024. The header cards, the Cumulative Index cards and Key Findings #01 all use the newest year
-*both* series have (`TOTALS.endYear`), so the "gap" compares like with like. The chart itself
-still draws the 2025 bike value. Add a 2025 value to `fredCPI` and every card moves to
-2000–2025 automatically.
+- It is not a price index for mountain bikes. The BLS series covers all bicycles, budget bikes included; the MSRP ladder is an estimate.
+- It does not show what people actually paid. MSRP is not a transaction price, and the −15% / −30% switch is a scenario.
+- It does not forecast.
+- Correlation is not causation, and with 17–26 annual points per series a few pairs will look related by chance.
+- It does not adjust for quality: a 2024 premium bike is better than a 2005 one in ways a price series cannot show.
 
-## Tech notes
+## Reporting a mistake, and contact
 
-Single self-contained `index.html`. Plain JavaScript — no React, no JSX, no build step.
-Charts are [Chart.js](https://www.chartjs.org/) v4, loaded from cdnjs (a jsDelivr mirror URL
-is noted in a comment beside the script tag); everything else has zero external dependencies.
+Open an issue: <https://github.com/postmillennium-MTB/MTB-inflation/issues>. Name the tab, the figure
+and the source you think says otherwise. Corrections are noted in the commit history.
 
-**Why vanilla JS:** this repo previously held a raw React/JSX file with no HTML wrapper
-around it. GitHub Pages has no build step, so it just served the source code as text
-instead of a working page. A single plain-JS file sidesteps that entirely — it runs the
-instant GitHub serves it, nothing to compile.
+## License
 
-**Why `target="_top"` on the PMR button:** the tool is displayed inside an iframe on
-postmillenniumrenaissance.com. Without `target="_top"` the PMR link loads the homepage
-*inside the frame* — the page visibly changes, but the browser's address bar still reads
-`/MTB-inflation/`. Any future link meant to leave the tool needs the same attribute.
-(Outbound links to FRED and articles use `target="_blank"`, which is already frame-safe.)
+No license file has been added yet, so by default all rights are reserved. A decision is pending
+(for example MIT for the code and CC BY 4.0 for the written text).
+
+## Runtime dependencies
+
+The tool is one file with no build step. Two outside files are loaded at run time, both deliberate
+exceptions to the "zero dependencies" rule:
+
+1. **Chart.js 4.4.1** (every chart). Loaded from cdnjs with an `integrity=` hash (a swapped or altered
+   file is refused). If cdnjs fails, the same release loads from jsDelivr under its own hash (that file is a
+   different build). If both fail, each chart shows a one-line notice and everything else (numbers,
+   tables, cards, links, calculator) keeps working.
+2. **Google Fonts** (IBM Plex Mono, Oswald), via `<link>`. If they fail the page falls back to Courier
+   New and the system sans-serif: same layout, different letterforms.
+
+**Upgrading Chart.js:** change the version in both URLs and recompute BOTH hashes:
+
+```
+curl -s <url> | openssl dgst -sha384 -binary | openssl base64 -A     # prefix the result with sha384-
+```
+
+The jsDelivr URL must be the package file `dist/chart.umd.js` (its `.min.js` has a different hash).
 
 ## How the file is organised
 
-Everything lives in `index.html`, in this order. Each section is marked with a banner
-comment you can search for.
+The first comment in `index.html` is a file map; search for an ALL-CAPS label to jump to a section.
 
 | Search for | What's there |
 |---|---|
-| `const PALETTE` | Every accent colour in the tool, named once |
-| `const THEMES` | The three colour schemes |
-| `// DATA` | All the FRED/BLS/BEA series |
-| `const CONFIG` | Base years, thresholds, animation timings |
-| `// STATE` | Everything the UI can change at runtime |
-| `// CHART.JS PLUGIN` | Reference lines, and the Play sweep |
-| `// TAB 0` … `// TAB 5` | One block per tab |
-| `const TAB_CONFIG` | The list of tabs |
+| `THEME ENGINE` | `PALETTE` (accents) and `THEMES` (surfaces); every colour comes from here |
+| `READABILITY ENGINE` | Measures contrast and keeps muted and accent text readable on every theme |
+| `STYLES` / `ADDED LAYERS` | The stylesheet; the added layers cover focus, motion, phone and print |
+| `MARKUP` | Header, tab strip, seven tab panels (`tab-0` … `tab-6`), footer |
+| `DATA` … `END OF DATA` | `SITE`, `CONFIG`, every series, registries, findings, events, header cards |
+| everything below `END OF DATA` | Logic: helpers, derived series, `{token}` filler, state, shared chart builders, `TAB 0` … `TAB 6`, tab nav, share links, page initialisation, printing |
 
-### Colours and themes live in one place
+### Colours and themes
 
-`PALETTE` and `THEMES` sit in a `<script>` block at the top of `<head>`. That script
-*generates* the CSS custom properties (`--orange`, `--panel`, `--grid`, …) at page load —
-there are no hardcoded colour values in the stylesheet or in the chart code. `PALETTE.orange`
-in JavaScript and `var(--orange)` in CSS are guaranteed to be the same colour.
+Accent colours are for lines, fills and borders. For **text** use the text-safe version: `var(--ink-orange)`
+in CSS, `inkOf(PALETTE.orange)` in JavaScript. A theme change rebuilds the visible tab (the others when
+next opened) so every colour is read fresh.
 
-**To add a colour scheme:** copy one entry in `THEMES`, change its `key`, `name`, `dot`, and
-`vars`. That's the only edit. The theme dots in the header build themselves from the array,
-and open charts re-read the new values when a dot is clicked.
+**To add a theme:** add one entry to `THEMES`. The header dots and the contrast fixes follow.
 
 ### Adding a tab
 
-1. Add a `<section class="tab-panel" id="tab-6">` to the HTML.
-2. Write an `initTab6()` function.
-3. Add one entry to `TAB_CONFIG`: `{ title:"…", panelId:"tab-6", init:initTab6 }`.
-
-The nav buttons and the lazy-loading both read from `TAB_CONFIG`. A tab's `init` runs the
-first time it's opened, not on page load, so charts for tabs nobody visits are never built.
+1. Add `<section class="tab-panel" id="tab-7">` in MARKUP.
+2. Write `initTab7()`.
+3. Add one entry to `TAB_CONFIG` (`title`, `slug`, `panelId`, `init`, `takeaway`). Nav, lazy loading, ARIA roles and share links read from it.
 
 ### Adding a chart
 
-Use the shared factories rather than writing Chart.js options from scratch —
-`makeLineChart(canvasId, {...})` and `makeBarChart(canvasId, {...})`, with `lineDataset()`
-for individual series. They carry the theming, tooltips, fonts, and axis styling, so a new
-chart matches the rest automatically and a styling change applies everywhere at once.
-Canvas heights use the named classes `.chart-lg` / `.chart-md` / `.chart-sm` / `.chart-xs`.
+Use `makeLineChart` / `makeBarChart` and pass `alt:` so the canvas gets a text description built from the data.
 
-### Updating data for a new year
+### Adding a series or a claim
 
-All data lives in one block near the top of `index.html` (search for `// DATA`). Each series
-is a plain `{year: value, ...}` object — add a new year's key to the relevant object(s) and
-the charts, tables, and scorecards pick it up automatically.
+Add one entry to `EXTRA_SERIES` (a "Compare with" chip and a Correlation row appear). For a sourced claim add
+an entry to `FINDINGS` or `EVENTS`, using `{tokens}` for every figure the data can supply.
 
-**Numbers that compute themselves** (no manual edit needed): the plain-English takeaways, the Affordability hero cards (including the COVID-peak card) and the sentence under the wages-vs-prices chart, the footer's "series run through" line, and the header stat cards for US CPI
-and Bikes CPI, the "gap" card and the two figures in the Cumulative Index paragraph (all from
-`TOTALS`, which runs over the newest year both series share), the Compare tab's CPI baselines and traffic-light colours, and the Affordability
-hero cards, calculator, and snapshot table (all from `affordModel()` / `BIKE_PRICES`).
+### Updating for a new year
 
-**Numbers that do NOT update themselves** — revisit these if a new year changes the story:
+Follow the checklist at the top of the DATA block (new year in every series, raise `CONFIG.compareLatestYear`
+and the `LONG_RUN` anchors, set `SITE.checkedOn` / `SITE.dataThrough`, re-read every dated fact). Charts, tables,
+scorecards, header cards and `{token}` prose follow from there.
 
-- The prose in the six **Key Findings** cards (`initTab3`) — hand-written, though the figures drawn from this file (CPI, bike CPI, totals) are now inserted from the data
-- The **1978–2026 long-run averages** (1.73%/yr, 3.43%/yr) — outside the range of data in this file
-- The header cards sourced outside this file: **Sports Tickets** (the "in 2024 alone" note now computes), **EU Sport Equipment**, **MTB MSRP Surge**. Note the EU card's "+~9%, 0.9%/yr" does not match the `euEquip` series in this file (+13.4% compounded, 1.3%/yr over 2014–2024) — reconcile before the next update
-- `recentVal` / `recentNote` in `COMPARE_METRICS` for the series that come from outside this file (the PPIs, PCE Other, Retailers, Sporting Events, Real PCE); US CPI, Bikes CPI, PCE $ and PCE S&R now compute
-- The `note` text on each series in `EXTRA_SERIES`
+## Accessibility and phones
 
-### Deploying
+Tabs are a WAI-ARIA tablist (arrow keys, Home, End). Charts carry a text description. Controls are at least
+40px tall on phones (the three theme dots are 26px drawn with a 46px tappable area). Text is never below 10px,
+and measured contrast is at least 4.5:1 on all three themes (checked in a browser on every tab). Known limits:
+correlation-matrix cells respond to mouse and touch only, and chart tooltips are not keyboard-reachable. The
+stylesheet is desktop-first with phone overrides, the reverse of the PMR standard; converting it would touch the
+whole file, so it has not been done.
 
-Commit `index.html` straight to `main` — that's the branch GitHub Pages serves from for
-this repo. No build step, no CI, nothing else to run.
+## Working with Claude on this file
 
-## Structure
+Jon edits through GitHub's web editor and pastes whole files, so changes are delivered as the complete
+`index.html`. Ask for the PMR build standard to be applied; keep data above `END OF DATA`, logic below; never add
+a number that cannot be traced to a source.
+
+## Deploying
+
+Commit `index.html` to `main`: GitHub Pages serves from it. No build step.
 
 ```
 MTB-inflation/
-├── index.html            ← everything: data, styling, charts, all seven tabs
+├── index.html            everything: data, styling, charts, seven tabs
 ├── favicon.ico
 ├── favicon-32x32.png
 ├── apple-touch-icon.png
