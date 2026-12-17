@@ -117,8 +117,9 @@ and the source you think says otherwise. Corrections are noted in the commit his
 
 ## License
 
-No license file has been added yet, so by default all rights are reserved. A decision is pending
-(for example MIT for the code and CC BY 4.0 for the written text).
+MIT, see [LICENSE](LICENSE). The license covers this repository's code and text. The underlying
+figures come from BLS, BEA, FRED and Eurostat and remain subject to those sources' own terms; the
+Chart.js library and Google Fonts that the page loads have their own licenses.
 
 ## Runtime dependencies
 
@@ -204,6 +205,7 @@ Commit `index.html` to `main`: GitHub Pages serves from it. No build step.
 ```
 MTB-inflation/
 ├── index.html            everything: data, styling, charts, seven tabs
+├── LICENSE
 ├── favicon.ico
 ├── favicon-32x32.png
 ├── apple-touch-icon.png
