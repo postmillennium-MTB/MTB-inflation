@@ -38,8 +38,8 @@ The page also reacts when the fragment changes while it is open:
   this is the hook if it should forward later changes too.
 
 Inside the iframe the browser's address bar belongs to the parent page, so the tool only ever
-rewrites its own address relatively. For the best LINK experience the wrapper's `<iframe>` can carry
-`allow="clipboard-write"`; without it the button falls back to an older copy method that still works.
+rewrites its own address relatively. The PMR wrapper's `<iframe>` carries
+`allow="clipboard-write"` so the button can use the modern copy method; on a site that frames the page without it, the button falls back to an older copy method that still works.
 
 ## Data source and confidence
 
@@ -94,11 +94,12 @@ not taken from a published series.** Where a sentence quotes it, the sentence sa
 - 2025 is a partial-year average for US CPI and bicycle CPI (11 months) and sporting-event tickets (10 months).
 - Sporting-event tickets: 2020 is blank (not published) and 2021 is a two-year change. BEA's spectator-sports price index is offered as a separate § Modeled series for 2020–2025 only. Through 2019 it matches the BLS series to within a few hundredths of a point (it appears to be built from it), so earlier years would add no information. Its 2020 figure (+6.05%, a year with almost no fans in venues) is BEA's model, and it differs from BLS in later years (2023: +3.5% against +8.3%), so it is a comparison, not a replacement. It is left out of the Correlation tab (six years).
 - Golf PPI: 2014 and 2017 are blank (too few published months).
-- The aluminum sheet-and-strip PPI ends in 2022 (FRED stopped carrying it in September 2023; the reason is not confirmed). A separate "Aluminum Ingot Price (LME, IMF)" series runs 2000–2025. It is a different measure: the world ingot price, not the semi-finished product a frame maker buys. Over 2006–2022 it moved in the same direction as the PPI in 16 of 17 years (correlation of yearly changes 0.92) but about twice as far (a regression of the PPI's yearly changes on the ingot's has a slope of 0.54), and the cumulative changes are close (PPI +47.9%, ingot +42.4% from the end of 2005 to the end of 2022). Its 2023–2025 values cannot be checked against the PPI.
+- The aluminum sheet-and-strip PPI ends in 2022 (the last observation on FRED is September 2023; the reason is not confirmed). A separate "Aluminum Ingot Price (LME, IMF)" series runs 2000–2025. It is a different measure: the world ingot price, not the semi-finished product a frame maker buys. Over 2006–2022 it moved in the same direction as the PPI in 16 of 17 years (correlation of yearly changes 0.92) but about twice as far (a regression of the PPI's yearly changes on the ingot's has a slope of 0.54), and the cumulative changes are close (PPI +47.9%, ingot +42.4% from the end of 2005 to the end of 2022). Its 2023–2025 values cannot be checked against the PPI.
 - Wages: the 2025 average ($31.34) is deliberately not used because the MSRP ladder has no 2025 row; the calculator opens on the 2024 average.
 - Long-run figures (1978 to 2025) use CPI-U and the bicycle index annual averages; Finding 01 and the Cumulative Index long-run card are computed from them.
 - 2026 bicycle CPI months (January–November) appear in Finding 05 as a monthly series, not as an annual average.
-- The "median wage" calculator preset ($23.80, BLS OEWS May 2024) was taken from a search result and not re-read at the source. One further-reading link (thebikeshoplist.com) could not be opened when the links were last checked; every other external link returned a normal page.
+- The "median wage" calculator preset ($23.80, the all-occupations median hourly wage in BLS OEWS, May 2024) was confirmed in December 2026 against the BLS May 2024 release as quoted by a search engine; the BLS table itself could not be opened from the build environment. It is consistent with the release's mean annual wage of $67,920.
+- External links were re-checked in December 2026 and all 23 opened. thebikeshoplist.com dropped one connection attempt from the build environment but otherwise returned the expected article, so treat it as occasionally slow, not dead.
 
 ### On the headline "US CPI since 2000" figure
 
