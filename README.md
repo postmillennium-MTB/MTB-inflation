@@ -63,6 +63,7 @@ their sources in December 2026 (`SITE.checkedOn`).
 | Real PCE: Sporting Equipment | [DSPGRX1A020NBEA](https://fred.stlouisfed.org/series/DSPGRX1A020NBEA) | BEA via FRED |
 | Average hourly earnings (wages) | AHETPI | BLS via FRED |
 | EU sport equipment (HICP) | Eurostat CP0932 | Eurostat |
+| Aluminum mill shapes PPI (optional "Compare with" series) | [WPU102501](https://fred.stlouisfed.org/series/WPU102501) | BLS via FRED |
 | Aluminum ingot price (optional "Compare with" series) | [PALUMUSDA](https://fred.stlouisfed.org/series/PALUMUSDA) | IMF via FRED |
 | Spectator-sports price index (optional "Compare with" series, 2020–2025 only) | [DSPERG3A086NBEA](https://fred.stlouisfed.org/series/DSPERG3A086NBEA) | BEA via FRED |
 
@@ -91,10 +92,10 @@ not taken from a published series.** Where a sentence quotes it, the sentence sa
 
 ### Known data limits
 
-- 2025 is a partial-year average for US CPI and bicycle CPI (11 months) and sporting-event tickets (10 months).
+- 2025 is a partial-year average for US CPI and bicycle CPI (11 months) and sporting-event tickets (10 months). For US CPI, filling the missing October with September's or November's level would move the 2025 change from +2.63% to +2.69–2.71%, so the gap is under 0.1 point. I could not measure the same sensitivity for the bicycle index (its monthly series was not available to check).
 - Sporting-event tickets: 2020 is blank (not published) and 2021 is a two-year change. BEA's spectator-sports price index is offered as a separate § Modeled series for 2020–2025 only. Through 2019 it matches the BLS series to within a few hundredths of a point (it appears to be built from it), so earlier years would add no information. Its 2020 figure (+6.05%, a year with almost no fans in venues) is BEA's model, and it differs from BLS in later years (2023: +3.5% against +8.3%), so it is a comparison, not a replacement. It is left out of the Correlation tab (six years).
 - Golf PPI: 2014 and 2017 are blank (too few published months).
-- The aluminum sheet-and-strip PPI ends in 2022 (the last observation on FRED is September 2023; the reason is not confirmed). A separate "Aluminum Ingot Price (LME, IMF)" series runs 2000–2025. It is a different measure: the world ingot price, not the semi-finished product a frame maker buys. Over 2006–2022 it moved in the same direction as the PPI in 16 of 17 years (correlation of yearly changes 0.92) but about twice as far (a regression of the PPI's yearly changes on the ingot's has a slope of 0.54), and the cumulative changes are close (PPI +47.9%, ingot +42.4% from the end of 2005 to the end of 2022). Its 2023–2025 values cannot be checked against the PPI.
+- Aluminum: the tool's earlier aluminum PPI (sheet and strip, WPU10250105) stopped in September 2023, so the series is now the broader mill-shapes PPI (WPU102501), which is still published. Over 2006–2022 the two moved the same direction in all 17 years (correlation of yearly changes 0.99; the new one's moves are on average 1.7 points smaller), so the history reads the same. A separate "Aluminum Ingot Price (LME, IMF)" series is a different measure, the raw-metal price: over 2000–2025 it moved the same direction as the mill-shapes PPI in 24 of 26 years (correlation 0.88) but about twice as far.
 - Wages: the 2025 average ($31.34) is deliberately not used because the MSRP ladder has no 2025 row; the calculator opens on the 2024 average.
 - Long-run figures (1978 to 2025) use CPI-U and the bicycle index annual averages; Finding 01 and the Cumulative Index long-run card are computed from them.
 - 2026 bicycle CPI months (January–November) appear in Finding 05 as a monthly series, not as an annual average.
