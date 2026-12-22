@@ -63,6 +63,8 @@ their sources in December 2026 (`SITE.checkedOn`).
 | Real PCE: Sporting Equipment | [DSPGRX1A020NBEA](https://fred.stlouisfed.org/series/DSPGRX1A020NBEA) | BEA via FRED |
 | Average hourly earnings (wages) | AHETPI | BLS via FRED |
 | EU sport equipment (HICP) | Eurostat CP0932 | Eurostat |
+| Aluminum ingot price (optional "Compare with" series) | [PALUMUSDA](https://fred.stlouisfed.org/series/PALUMUSDA) | IMF via FRED |
+| Spectator-sports price index (optional "Compare with" series, 2020–2025 only) | [DSPERG3A086NBEA](https://fred.stlouisfed.org/series/DSPERG3A086NBEA) | BEA via FRED |
 
 The optional "Compare with" series (steel, aluminum, titanium, footwear, new and used vehicles,
 durables, import prices, rubber and plastics, recreation CPI, wages ECI and others) each name their
@@ -73,9 +75,11 @@ own ID beside their entry in `EXTRA_SERIES`.
 - **Exact** (solid line on the Compare chart): published values, or annual averages computed from the monthly source data.
 - **† Approximate:** annual averages approximated from monthly data.
 - **‡ Estimated:** shape or earlier years estimated, not read from a source series.
+- **§ Modeled** (dash-dot line): published by an agency, but built by its own model or imputation rather than a direct price survey.
 
-After the December 2026 re-read every series in this file is graded Exact. **The bike-MSRP ladder
-behind the Affordability tab is the exception: it is this tool's own ‡ estimate of representative
+After the December 2026 re-read every series in this file is graded Exact, with two exceptions. The
+BEA spectator-sports series is § Modeled (see below). **The bike-MSRP ladder
+behind the Affordability tab is the other exception: it is this tool's own ‡ estimate of representative
 model-class prices (entry hardtail, mid-range full-suspension, premium enduro), not a price index, and
 not taken from a published series.** Where a sentence quotes it, the sentence says so.
 
@@ -88,9 +92,9 @@ not taken from a published series.** Where a sentence quotes it, the sentence sa
 ### Known data limits
 
 - 2025 is a partial-year average for US CPI and bicycle CPI (11 months) and sporting-event tickets (10 months).
-- Sporting-event tickets: 2020 is blank (not published) and 2021 is a two-year change.
+- Sporting-event tickets: 2020 is blank (not published) and 2021 is a two-year change. BEA's spectator-sports price index is offered as a separate § Modeled series for 2020–2025 only. Through 2019 it matches the BLS series to within a few hundredths of a point (it appears to be built from it), so earlier years would add no information. Its 2020 figure (+6.05%, a year with almost no fans in venues) is BEA's model, and it differs from BLS in later years (2023: +3.5% against +8.3%), so it is a comparison, not a replacement. It is left out of the Correlation tab (six years).
 - Golf PPI: 2014 and 2017 are blank (too few published months).
-- The aluminum series ends in 2022 (FRED stopped carrying it in September 2023).
+- The aluminum sheet-and-strip PPI ends in 2022 (FRED stopped carrying it in September 2023; the reason is not confirmed). A separate "Aluminum Ingot Price (LME, IMF)" series runs 2000–2025. It is a different measure: the world ingot price, not the semi-finished product a frame maker buys. Over 2006–2022 it moved in the same direction as the PPI in 16 of 17 years (correlation of yearly changes 0.92) but about twice as far (a regression of the PPI's yearly changes on the ingot's has a slope of 0.54), and the cumulative changes are close (PPI +47.9%, ingot +42.4% from the end of 2005 to the end of 2022). Its 2023–2025 values cannot be checked against the PPI.
 - Wages: the 2025 average ($31.34) is deliberately not used because the MSRP ladder has no 2025 row; the calculator opens on the 2024 average.
 - Long-run figures (1978 to 2025) use CPI-U and the bicycle index annual averages; Finding 01 and the Cumulative Index long-run card are computed from them.
 - 2026 bicycle CPI months (January–November) appear in Finding 05 as a monthly series, not as an annual average.
@@ -117,8 +121,9 @@ and the source you think says otherwise. Corrections are noted in the commit his
 
 ## License
 
-No license file has been added yet, so by default all rights are reserved. A decision is pending
-(for example MIT for the code and CC BY 4.0 for the written text).
+MIT, see [LICENSE](LICENSE). The license covers this repository's code and text. The underlying
+figures come from BLS, BEA, FRED and Eurostat and remain subject to those sources' own terms; the
+Chart.js library and Google Fonts that the page loads have their own licenses.
 
 ## Runtime dependencies
 
@@ -204,6 +209,7 @@ Commit `index.html` to `main`: GitHub Pages serves from it. No build step.
 ```
 MTB-inflation/
 ├── index.html            everything: data, styling, charts, seven tabs
+├── LICENSE
 ├── favicon.ico
 ├── favicon-32x32.png
 ├── apple-touch-icon.png
