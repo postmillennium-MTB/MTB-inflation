@@ -123,7 +123,11 @@ and the source you think says otherwise. Corrections are noted in the commit his
 
 ## License
 
-MIT, see [LICENSE](LICENSE). The license covers this repository's code and text. The underlying
+© 2026 Post Millennium Renaissance. All rights reserved. Patent documents and third-party images are not covered.
+
+Earlier copies: versions of this repository published before this notice were offered under the MIT License. Copies already obtained under that license keep the rights it gave them.
+
+See [LICENSE](LICENSE). The notice covers this repository's code and text. The underlying
 figures come from BLS, BEA, FRED and Eurostat and remain subject to those sources' own terms; the
 Chart.js library and Google Fonts that the page loads have their own licenses.
 
